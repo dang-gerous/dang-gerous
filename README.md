@@ -23,5 +23,3 @@
 </picture>
 
 <a href="https://github.com/dang-gerous">GitHub</a>
-
-<sub>Commit Metro · every line is a language, every stop a project · made with <a href="https://www.gitskins.com/github-profile-readme-generator?utm_source=github_readme&amp;utm_medium=readme&amp;utm_campaign=footer&amp;utm_content=dang-gerous">GitSkins</a></sub>
