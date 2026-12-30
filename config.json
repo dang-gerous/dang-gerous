@@ -1,0 +1,104 @@
+{
+  "username": "dang-gerous",
+  "theme": "crimson",
+  "hero": {
+    "flipWords": ["DANG", "PHAN"],
+    "role": "Full-Stack Developer",
+    "location": "Ho Chi Minh City"
+  },
+  "about": {
+    "since": "since 2021",
+    "initMessage": "init: Full-Stack Developer, Ho Chi Minh City",
+    "commits": [
+      {
+        "hash": "eabf9fb",
+        "branch": "HEAD -> main",
+        "message": "working on readme-profile-cards: Animated SVG cards for GitHub",
+        "date": "Dec 2026"
+      },
+      {
+        "hash": "4178f8e",
+        "message": "worked on next-design-system: Modular UI primitives & tokens",
+        "date": "Nov 2026"
+      },
+      {
+        "hash": "cccb2fa",
+        "message": "worked on dangphan.dev: Personal portfolio & writing",
+        "date": "Sep 2026"
+      }
+    ]
+  },
+  "stack": [
+    "TypeScript",
+    "React",
+    "Next.js",
+    "Node.js",
+    "CSS",
+    "HTML",
+    "JavaScript"
+  ],
+  "links": [
+    {
+      "id": "github",
+      "label": "GitHub",
+      "url": "https://github.com/dang-gerous",
+      "icon": "github"
+    },
+    {
+      "id": "website",
+      "label": "Website",
+      "url": "https://dangphan.dev",
+      "icon": "website"
+    }
+  ],
+  "footer": {
+    "command": "git push origin main",
+    "status": "Everything up-to-date"
+  },
+  "fallbackStats": {
+    "commits": 1420,
+    "prs": 86,
+    "issues": 42,
+    "stars": 324,
+    "repos": 28,
+    "languages": [
+      { "name": "TypeScript", "percent": 48 },
+      { "name": "CSS", "percent": 22 },
+      { "name": "JavaScript", "percent": 18 },
+      { "name": "HTML", "percent": 12 }
+    ],
+    "currentStreak": 14,
+    "longestStreak": 47,
+    "totalContributions": 1420
+  },
+  "fallbackProjects": [
+    {
+      "name": "readme-profile-cards",
+      "description": "Animated GitHub README SVG cards with split-flap flipping and terminal appending effects.",
+      "language": "JavaScript",
+      "stars": 148,
+      "url": "https://github.com/dangphan/readme-profile-cards"
+    },
+    {
+      "name": "next-design-system",
+      "description": "Accessible component library and CSS token architecture for modern web apps.",
+      "language": "TypeScript",
+      "stars": 92,
+      "url": "https://github.com/dangphan/next-design-system"
+    },
+    {
+      "name": "terminal-themes",
+      "description": "Curated dark crimson and high-contrast themes for VS Code, Warp, and Neovim.",
+      "language": "CSS",
+      "stars": 54,
+      "url": "https://github.com/dangphan/terminal-themes"
+    },
+    {
+      "name": "dangphan.dev",
+      "description": "Personal website, interactive experiments, and engineering notes.",
+      "language": "TypeScript",
+      "stars": 30,
+      "url": "https://github.com/dangphan/dangphan.dev"
+    }
+  ]
+}

@@ -1,19 +1,51 @@
-# Hi 👋, I'm Dang Phan.
+<div align="center">
 
-<p align="left"> <img src="https://komarev.com/ghpvc/?username=dang-gerous&label=Profile views&color=0e75b6&style=flat" alt="dang-gerous" /> </p>
+<img src="./assets/hero.svg" alt="Hero Profile Card" width="850" />
 
-<p align="left"> <a href="https://github.com/ryo-ma/github-profile-trophy"><img src="https://github-profile-trophy.vercel.app/?username=dang-gerous" alt="dang-gerous" /></a> </p>
+<br />
 
-<h3 align="left">Connect with me:</h3>
-<p align="left">
-<a href="https://github.com/dang-gerous" target="blank"><img align="center" src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/github.svg" alt="dang-gerous" height="30" width="40" /></a>
-<a href="https://linkedin.com/in/Phan Khanh Dang" target="blank"><img align="center" src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/linked-in-alt.svg" alt="Phan Khanh Dang" height="30" width="40" /></a>
+<img src="./assets/about.svg" alt="About Git Log Graph" width="850" />
+
+<br />
+
+<img src="./assets/stack.svg" alt="Tech Stack" width="850" />
+
+<br />
+
+<img src="./assets/stats.svg" alt="GitHub Stats & Languages" width="850" />
+
+<br />
+
+<img src="./assets/activity.svg" alt="Contribution Activity & Streaks" width="850" />
+
+<br />
+
+<img src="./assets/projects-header.svg" alt="Projects Header" width="850" />
+
+<table>
+  <tr>
+    <td align="center" width="425" style="border:none;">
+      <a href="https://github.com/dang-gerous/dang-gerous"><img src="./assets/project-1.svg" alt="dang-gerous" width="415" /></a>
+    </td>
+    <td align="center" width="425" style="border:none;">
+      <a href="https://github.com/dang-gerous/MY-PORTFOLIO2026"><img src="./assets/project-2.svg" alt="MY-PORTFOLIO2026" width="415" /></a>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="425" style="border:none;">
+      <a href="https://github.com/dang-gerous/neetcode-submissions"><img src="./assets/project-3.svg" alt="neetcode-submissions" width="415" /></a>
+    </td>
+    <td align="center" width="425" style="border:none;">
+      <a href="https://github.com/dang-gerous/Predicting-Credit-Card-Fraud"><img src="./assets/project-4.svg" alt="Predicting-Credit-Card-Fraud" width="415" /></a>
+    </td>
+  </tr>
+</table>
+
+<p align="center">
+  <a href="https://github.com/dang-gerous"><img src="./assets/link-github.svg" alt="GitHub" width="220" /></a>&nbsp;&nbsp;&nbsp;&nbsp;
+  <a href="https://dangphan.dev"><img src="./assets/link-website.svg" alt="Website" width="220" /></a>
 </p>
 
-<h3 align="left">Languages and Tools:</h3>
-<p align="left"> <a href="https://developer.mozilla.org/en-US/docs/Web/c" target="_blank" rel="noreferrer"> <img src="https://skillicons.dev/icons?i=c" alt="c" width="40" height="40"/> </a> <a href="https://developer.mozilla.org/en-US/docs/Web/cplusplus" target="_blank" rel="noreferrer"> <img src="https://skillicons.dev/icons?i=cpp" alt="cplusplus" width="40" height="40"/> </a> <a href="https://developer.mozilla.org/en-US/docs/Web/css3" target="_blank" rel="noreferrer"> <img src="https://skillicons.dev/icons?i=css" alt="css3" width="40" height="40"/> </a> <a href="https://developer.mozilla.org/en-US/docs/Web/html5" target="_blank" rel="noreferrer"> <img src="https://skillicons.dev/icons?i=html" alt="html5" width="40" height="40"/> </a> <a href="https://developer.mozilla.org/en-US/docs/Web/javascript" target="_blank" rel="noreferrer"> <img src="https://skillicons.dev/icons?i=js" alt="javascript" width="40" height="40"/> </a></p>
+<img src="./assets/footer.svg" alt="Git Push Footer" width="850" />
 
-<p><img align="left" src="https://github-readme-stats.vercel.app/api/top-langs?username=dang-gerous&show_icons=true&locale=en&layout=compact" alt="dang-gerous" /></p>
-
-<p>&nbsp;<img align="center" src="https://github-readme-stats.vercel.app/api?username=dang-gerous&show_icons=true&locale=en" alt="dang-gerous" /></p>
-
+</div>

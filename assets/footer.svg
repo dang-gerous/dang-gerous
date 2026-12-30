@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="850" height="128" viewBox="0 0 850 128" role="img" aria-label="Terminal git push footer">
+  <style><![CDATA[
+    .prompt {
+      font-family: 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+      font-size: 16px;
+      font-weight: 700;
+      fill: #E51919;
+    }
+    .cmd {
+      font-family: 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+      font-size: 16px;
+      font-weight: 700;
+      fill: #F5F0F0;
+      clip-path: inset(0 100% 0 0);
+      animation: typeCmd 0.7s steps(24, end) 0.1s forwards;
+    }
+    .writing {
+      font-family: 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+      font-size: 13px;
+      fill: #9E8F8F;
+      opacity: 0;
+      animation: fadeIn 0.35s ease-out 0.6s forwards;
+    }
+    .prog-block {
+      opacity: 0;
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: blockAppend 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .status {
+      font-family: 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+      font-size: 13px;
+      font-weight: 600;
+      fill: #FF5C5C;
+      opacity: 0;
+      animation: fadeIn 0.4s ease-out 2.29s forwards;
+    }
+    @keyframes typeCmd {
+      0% { clip-path: inset(0 100% 0 0); }
+      100% { clip-path: inset(0 0 0 0); }
+    }
+    @keyframes fadeIn {
+      0% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+    @keyframes blockAppend {
+      0% { opacity: 0; transform: scaleY(0); }
+      100% { opacity: 1; transform: scaleY(1); }
+    }
+  ]]></style>
+
+  <rect x="0" y="0" width="850" height="128" rx="16" fill="#0D0707" stroke="#1E1111" stroke-width="1"/>
+
+  <text class="prompt" x="32" y="42">$</text>
+  <text class="cmd" x="52" y="42">git push origin main</text>
+  <text class="writing" x="32" y="68">Writing objects: 100% (15/15), done.</text>
+
+  <g id="progress">
+    <rect class="prog-block" x="32.0" y="84" width="10.5" height="10.5" rx="2" fill="#E51919" style="animation-delay:0.750s"/>
+    <rect class="prog-block" x="45.7" y="84" width="10.5" height="10.5" rx="2" fill="#E51919" style="animation-delay:0.788s"/>
+    <rect class="prog-block" x="59.4" y="84" width="10.5" height="10.5" rx="2" fill="#E51919" style="animation-delay:0.826s"/>
+    <rect class="prog-block" x="73.1" y="84" width="10.5" height="10.5" rx="2" fill="#E51919" style="animation-delay:0.864s"/>
+    <rect class="prog-block" x="86.8" y="84" width="10.5" height="10.5" rx="2" fill="#E51919" style="animation-delay:0.902s"/>
+    <rect class="prog-block" x="100.5" y="84" width="10.5" height="10.5" rx="2" fill="#E51919" style="animation-delay:0.940s"/>
+    <rect class="prog-block" x="114.2" y="84" width="10.5" height="10.5" rx="2" fill="#E51919" style="animation-delay:0.978s"/>
+    <rect class="prog-block" x="127.9" y="84" width="10.5" height="10.5" rx="2" fill="#E51919" style="animation-delay:1.016s"/>
+    <rect class="prog-block" x="141.6" y="84" width="10.5" height="10.5" rx="2" fill="#E51919" style="animation-delay:1.054s"/>
+    <rect class="prog-block" x="155.3" y="84" width="10.5" height="10.5" rx="2" fill="#E51919" style="animation-delay:1.092s"/>
+    <rect class="prog-block" x="169.0" y="84" width="10.5" height="10.5" rx="2" fill="#E51919" style="animation-delay:1.130s"/>
+    <rect class="prog-block" x="182.7" y="84" width="10.5" height="10.5" rx="2" fill="#E51919" style="animation-delay:1.168s"/>
+    <rect class="prog-block" x="196.4" y="84" width="10.5" height="10.5" rx="2" fill="#E51919" style="animation-delay:1.206s"/>
+    <rect class="prog-block" x="210.1" y="84" width="10.5" height="10.5" rx="2" fill="#E51919" style="animation-delay:1.244s"/>
+    <rect class="prog-block" x="223.8" y="84" width="10.5" height="10.5" rx="2" fill="#E51919" style="animation-delay:1.282s"/>
+    <rect class="prog-block" x="237.5" y="84" width="10.5" height="10.5" rx="2" fill="#E51919" style="animation-delay:1.320s"/>
+    <rect class="prog-block" x="251.2" y="84" width="10.5" height="10.5" rx="2" fill="#E51919" style="animation-delay:1.358s"/>
+    <rect class="prog-block" x="264.9" y="84" width="10.5" height="10.5" rx="2" fill="#E51919" style="animation-delay:1.396s"/>
+    <rect class="prog-block" x="278.6" y="84" width="10.5" height="10.5" rx="2" fill="#E51919" style="animation-delay:1.434s"/>
+    <rect class="prog-block" x="292.3" y="84" width="10.5" height="10.5" rx="2" fill="#E51919" style="animation-delay:1.472s"/>
+    <rect class="prog-block" x="306.0" y="84" width="10.5" height="10.5" rx="2" fill="#E51919" style="animation-delay:1.510s"/>
+    <rect class="prog-block" x="319.7" y="84" width="10.5" height="10.5" rx="2" fill="#E51919" style="animation-delay:1.548s"/>
+    <rect class="prog-block" x="333.4" y="84" width="10.5" height="10.5" rx="2" fill="#E51919" style="animation-delay:1.586s"/>
+    <rect class="prog-block" x="347.1" y="84" width="10.5" height="10.5" rx="2" fill="#E51919" style="animation-delay:1.624s"/>
+    <rect class="prog-block" x="360.8" y="84" width="10.5" height="10.5" rx="2" fill="#E51919" style="animation-delay:1.662s"/>
+    <rect class="prog-block" x="374.5" y="84" width="10.5" height="10.5" rx="2" fill="#E51919" style="animation-delay:1.700s"/>
+    <rect class="prog-block" x="388.2" y="84" width="10.5" height="10.5" rx="2" fill="#E51919" style="animation-delay:1.738s"/>
+    <rect class="prog-block" x="401.9" y="84" width="10.5" height="10.5" rx="2" fill="#E51919" style="animation-delay:1.776s"/>
+    <rect class="prog-block" x="415.6" y="84" width="10.5" height="10.5" rx="2" fill="#E51919" style="animation-delay:1.814s"/>
+    <rect class="prog-block" x="429.3" y="84" width="10.5" height="10.5" rx="2" fill="#E51919" style="animation-delay:1.852s"/>
+    <rect class="prog-block" x="443.0" y="84" width="10.5" height="10.5" rx="2" fill="#FF5C5C" style="animation-delay:1.890s"/>
+    <rect class="prog-block" x="456.7" y="84" width="10.5" height="10.5" rx="2" fill="#FF5C5C" style="animation-delay:1.928s"/>
+    <rect class="prog-block" x="470.4" y="84" width="10.5" height="10.5" rx="2" fill="#FF5C5C" style="animation-delay:1.966s"/>
+    <rect class="prog-block" x="484.1" y="84" width="10.5" height="10.5" rx="2" fill="#FF5C5C" style="animation-delay:2.004s"/>
+    <rect class="prog-block" x="497.8" y="84" width="10.5" height="10.5" rx="2" fill="#FF5C5C" style="animation-delay:2.042s"/>
+    <rect class="prog-block" x="511.5" y="84" width="10.5" height="10.5" rx="2" fill="#FF5C5C" style="animation-delay:2.080s"/>
+    <rect class="prog-block" x="525.2" y="84" width="10.5" height="10.5" rx="2" fill="#FF5C5C" style="animation-delay:2.118s"/>
+    <rect class="prog-block" x="538.9" y="84" width="10.5" height="10.5" rx="2" fill="#FF5C5C" style="animation-delay:2.156s"/>
+  </g>
+  <text class="status" x="566.6" y="94">Everything up-to-date</text>
+</svg>

@@ -1,0 +1,11 @@
+{
+  "name": "readme-profile-cards",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Animated GitHub README profile cards with flipping and appending CSS animations",
+  "scripts": {
+    "generate": "node scripts/generate.mjs",
+    "generate:demo": "USE_DEMO_DATA=1 node scripts/generate.mjs"
+  }
+}
