@@ -1,50 +1,32 @@
-// Fetches live GitHub profile data via GraphQL (with GITHUB_TOKEN) or public REST API,
-// with graceful fallback to config.json demo data.
+// Fetches live GitHub profile data across ALL owned repos via GraphQL (with GITHUB_TOKEN)
+// or public REST API (including per-repo language bytes), with pinnedProjects support.
 
-function computeStreaks(days) {
-  let longest = 0;
-  let running = 0;
-  for (const d of days) {
-    if (d.contributionCount > 0) {
-      running++;
-      if (running > longest) longest = running;
-    } else {
-      running = 0;
+function selectProjects(allRepos, pinnedNames = [], fallbackProjects = []) {
+  const byLower = new Map(allRepos.map((r) => [String(r.name || '').toLowerCase(), r]));
+  const selected = [];
+
+  if (Array.isArray(pinnedNames) && pinnedNames.length > 0) {
+    for (const pin of pinnedNames) {
+      const match = byLower.get(String(pin).toLowerCase());
+      if (match) {
+        selected.push(match);
+      } else {
+        const fb = fallbackProjects.find(
+          (p) => String(p.name || '').toLowerCase() === String(pin).toLowerCase()
+        );
+        if (fb) selected.push(fb);
+      }
     }
   }
-  // Current streak: count backwards from today (allow today to be 0 if yesterday > 0)
-  let current = 0;
-  let i = days.length - 1;
-  if (i >= 0 && days[i].contributionCount === 0) i--;
-  while (i >= 0 && days[i].contributionCount > 0) {
-    current++;
-    i--;
+
+  for (const r of allRepos) {
+    if (selected.length >= 4) break;
+    if (!selected.some((s) => s.name.toLowerCase() === r.name.toLowerCase())) {
+      selected.push(r);
+    }
   }
-  return { currentStreak: current, longestStreak: longest };
-}
 
-function levelFromCount(count) {
-  if (count <= 0) return 0;
-  if (count <= 2) return 1;
-  if (count <= 5) return 2;
-  if (count <= 10) return 3;
-  return 4;
-}
-
-function formatMonthYear(iso) {
-  if (!iso) return '';
-  const d = new Date(iso);
-  if (Number.isNaN(d.getTime())) return '';
-  return d.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
-}
-
-function shortHash(seed) {
-  let h = 2166136261;
-  for (let i = 0; i < seed.length; i++) {
-    h ^= seed.charCodeAt(i);
-    h = Math.imul(h, 16777619);
-  }
-  return (h >>> 0).toString(16).padStart(7, '0').slice(0, 7);
+  return selected.slice(0, 4);
 }
 
 async function fetchGraphQL(username, token) {
@@ -54,22 +36,11 @@ async function fetchGraphQL(username, token) {
         name
         bio
         location
-        createdAt
-        websiteUrl
         contributionsCollection {
           totalCommitContributions
           restrictedContributionsCount
           totalPullRequestContributions
           totalIssueContributions
-          contributionCalendar {
-            totalContributions
-            weeks {
-              contributionDays {
-                contributionCount
-                date
-              }
-            }
-          }
         }
         repositories(first: 100, ownerAffiliations: OWNER, isFork: false, orderBy: {field: STARGAZERS, direction: DESC}) {
           totalCount
@@ -78,9 +49,8 @@ async function fetchGraphQL(username, token) {
             description
             url
             stargazerCount
-            pushedAt
             primaryLanguage { name }
-            languages(first: 6, orderBy: {field: SIZE, direction: DESC}) {
+            languages(first: 10, orderBy: {field: SIZE, direction: DESC}) {
               edges {
                 size
                 node { name }
@@ -119,8 +89,43 @@ async function fetchREST(username) {
   ]);
   if (!userRes.ok) throw new Error(`REST user HTTP ${userRes.status}`);
   const user = await userRes.json();
-  const repos = reposRes.ok ? await reposRes.json() : [];
-  return { user, repos: Array.isArray(repos) ? repos.filter((r) => !r.fork) : [] };
+  const rawRepos = reposRes.ok ? await reposRes.json() : [];
+  const repos = Array.isArray(rawRepos) ? rawRepos.filter((r) => !r.fork) : [];
+
+  // Fetch per-repo byte-level language breakdown across all non-fork repos
+  const langTotals = new Map();
+  await Promise.all(
+    repos.map(async (r) => {
+      try {
+        if (!r.languages_url) return;
+        const lRes = await fetch(r.languages_url, { headers });
+        if (!lRes.ok) return;
+        const lJson = await lRes.json();
+        for (const [lang, bytes] of Object.entries(lJson || {})) {
+          langTotals.set(lang, (langTotals.get(lang) || 0) + (Number(bytes) || 0));
+        }
+      } catch {
+        if (r.language) langTotals.set(r.language, (langTotals.get(r.language) || 0) + 1);
+      }
+    })
+  );
+
+  return { user, repos, langTotals };
+}
+
+function buildLanguagePercentages(langTotals, fallbackLanguages) {
+  const totalBytes = [...langTotals.values()].reduce((a, b) => a + b, 0);
+  if (totalBytes <= 0) return fallbackLanguages;
+
+  const top = [...langTotals.entries()]
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 5);
+  const topSum = top.reduce((s, [, v]) => s + v, 0) || 1;
+
+  return top.map(([name, size]) => ({
+    name,
+    percent: Math.max(1, Math.round((size / topSum) * 100)),
+  }));
 }
 
 export async function loadProfileData(config) {
@@ -131,10 +136,8 @@ export async function loadProfileData(config) {
   if (useDemo) {
     return {
       hero: config.hero,
-      about: config.about,
       stack: config.stack,
       links: config.links,
-      footer: config.footer,
       stats: config.fallbackStats,
       projects: config.fallbackProjects,
       source: 'config-demo',
@@ -146,46 +149,19 @@ export async function loadProfileData(config) {
       const u = await fetchGraphQL(username, token);
       if (!u) throw new Error(`User ${username} not found`);
 
-      const repos = u.repositories?.nodes || [];
-      const stars = repos.reduce((s, r) => s + (r.stargazerCount || 0), 0);
+      const nodes = u.repositories?.nodes || [];
+      const stars = nodes.reduce((s, r) => s + (r.stargazerCount || 0), 0);
 
-      // Aggregate languages by byte size
       const langTotals = new Map();
-      for (const r of repos) {
+      for (const r of nodes) {
         for (const edge of r.languages?.edges || []) {
           const name = edge.node?.name;
           if (!name) continue;
           langTotals.set(name, (langTotals.get(name) || 0) + (edge.size || 0));
         }
       }
-      const totalBytes = [...langTotals.values()].reduce((a, b) => a + b, 0) || 1;
-      const languages = [...langTotals.entries()]
-        .sort((a, b) => b[1] - a[1])
-        .slice(0, 5)
-        .map(([name, size]) => ({
-          name,
-          percent: Math.max(1, Math.round((size / totalBytes) * 100)),
-        }));
 
-      const weeks = u.contributionsCollection?.contributionCalendar?.weeks || [];
-      const flatDays = weeks.flatMap((w) => w.contributionDays || []);
-      const { currentStreak, longestStreak } = computeStreaks(flatDays);
-      const heatmap = weeks.map((w) =>
-        (w.contributionDays || []).map((d) => levelFromCount(d.contributionCount))
-      );
-
-      const recentRepos = [...repos]
-        .sort((a, b) => new Date(b.pushedAt || 0) - new Date(a.pushedAt || 0))
-        .slice(0, 3);
-
-      const autoCommits = recentRepos.map((r, idx) => ({
-        hash: shortHash(`${r.name}-${r.pushedAt}`),
-        branch: idx === 0 ? 'HEAD -> main' : undefined,
-        message: `${idx === 0 ? 'working on' : 'worked on'} ${r.name}${r.description ? `: ${r.description}` : ''}`,
-        date: formatMonthYear(r.pushedAt),
-      }));
-
-      const topProjects = repos.slice(0, 4).map((r) => ({
+      const mappedRepos = nodes.map((r) => ({
         name: r.name,
         description: r.description || 'No description yet.',
         language: r.primaryLanguage?.name || '',
@@ -193,7 +169,7 @@ export async function loadProfileData(config) {
         url: r.url,
       }));
 
-      const createdYear = u.createdAt ? new Date(u.createdAt).getFullYear() : 2021;
+      const projects = selectProjects(mappedRepos, config.pinnedProjects, config.fallbackProjects);
 
       return {
         hero: {
@@ -201,18 +177,10 @@ export async function loadProfileData(config) {
             ? config.hero.flipWords
             : (u.name || username).toUpperCase().split(/\s+/).slice(0, 2),
           role: config.hero?.role || u.bio || 'Software Developer',
-          location: config.hero?.location || u.location || 'Earth',
-        },
-        about: {
-          since: config.about?.since || `since ${createdYear}`,
-          initMessage:
-            config.about?.initMessage ||
-            `init: ${config.hero?.role || u.bio || 'Developer'}, ${config.hero?.location || u.location || 'Earth'}`,
-          commits: autoCommits.length ? autoCommits : config.about?.commits,
+          location: config.hero?.location || u.location || 'Hanoi City',
         },
         stack: config.stack,
         links: config.links,
-        footer: config.footer,
         stats: {
           commits:
             (u.contributionsCollection?.totalCommitContributions || 0) +
@@ -220,38 +188,18 @@ export async function loadProfileData(config) {
           prs: u.contributionsCollection?.totalPullRequestContributions || 0,
           issues: u.contributionsCollection?.totalIssueContributions || 0,
           stars,
-          repos: u.repositories?.totalCount || repos.length,
-          languages: languages.length ? languages : config.fallbackStats.languages,
-          currentStreak,
-          longestStreak,
-          totalContributions:
-            u.contributionsCollection?.contributionCalendar?.totalContributions || 0,
-          heatmap,
+          repos: u.repositories?.totalCount || nodes.length,
+          languages: buildLanguagePercentages(langTotals, config.fallbackStats.languages),
         },
-        projects: topProjects.length ? topProjects : config.fallbackProjects,
+        projects,
         source: 'github-graphql',
       };
     }
 
-    // Public REST fallback (no token required)
-    const { user, repos } = await fetchREST(username);
+    const { user, repos, langTotals } = await fetchREST(username);
     const stars = repos.reduce((s, r) => s + (r.stargazers_count || 0), 0);
 
-    const langCounts = new Map();
-    for (const r of repos) {
-      if (r.language) langCounts.set(r.language, (langCounts.get(r.language) || 0) + 1);
-    }
-    const langTotal = [...langCounts.values()].reduce((a, b) => a + b, 0) || 1;
-    const languages = [...langCounts.entries()]
-      .sort((a, b) => b[1] - a[1])
-      .slice(0, 5)
-      .map(([name, count]) => ({
-        name,
-        percent: Math.max(1, Math.round((count / langTotal) * 100)),
-      }));
-
-    const byStars = [...repos].sort((a, b) => (b.stargazers_count || 0) - (a.stargazers_count || 0));
-    const topProjects = byStars.slice(0, 4).map((r) => ({
+    const mappedRepos = repos.map((r) => ({
       name: r.name,
       description: r.description || 'No description yet.',
       language: r.language || '',
@@ -259,46 +207,31 @@ export async function loadProfileData(config) {
       url: r.html_url,
     }));
 
-    const autoCommits = repos.slice(0, 3).map((r, idx) => ({
-      hash: shortHash(`${r.name}-${r.pushed_at}`),
-      branch: idx === 0 ? 'HEAD -> main' : undefined,
-      message: `${idx === 0 ? 'working on' : 'worked on'} ${r.name}${r.description ? `: ${r.description}` : ''}`,
-      date: formatMonthYear(r.pushed_at),
-    }));
+    const projects = selectProjects(mappedRepos, config.pinnedProjects, config.fallbackProjects);
 
     return {
       hero: {
         flipWords: config.hero?.flipWords,
         role: config.hero?.role || user.bio || 'Software Developer',
-        location: config.hero?.location || user.location || 'Earth',
-      },
-      about: {
-        since:
-          config.about?.since ||
-          `since ${user.created_at ? new Date(user.created_at).getFullYear() : 2021}`,
-        initMessage: config.about?.initMessage,
-        commits: autoCommits.length ? autoCommits : config.about?.commits,
+        location: config.hero?.location || user.location || 'Hanoi City',
       },
       stack: config.stack,
       links: config.links,
-      footer: config.footer,
       stats: {
         ...config.fallbackStats,
         stars,
         repos: user.public_repos ?? repos.length,
-        languages: languages.length ? languages : config.fallbackStats.languages,
+        languages: buildLanguagePercentages(langTotals, config.fallbackStats.languages),
       },
-      projects: topProjects.length ? topProjects : config.fallbackProjects,
+      projects,
       source: 'github-rest',
     };
   } catch (err) {
     console.warn(`[warn] GitHub fetch failed (${err.message}), using fallback data from config.json.`);
     return {
       hero: config.hero,
-      about: config.about,
       stack: config.stack,
       links: config.links,
-      footer: config.footer,
       stats: config.fallbackStats,
       projects: config.fallbackProjects,
       source: 'fallback',

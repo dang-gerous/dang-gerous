@@ -220,6 +220,17 @@ export function renderTechIcon(name) {
       <circle cx="12" cy="9" r="1.6" fill="#FFFFFF"/>
       <circle cx="24" cy="27" r="1.6" fill="#111111"/>
     </g>`,
+    'c++': `<g>
+      <polygon points="18,3 31,10.5 31,25.5 18,33 5,25.5 5,10.5" fill="#00599C"/>
+      <polygon points="18,3 31,10.5 31,25.5 18,18" fill="#004482"/>
+      <text x="18" y="22.5" text-anchor="middle" font-family="${FONT_MONO}" font-size="11.5" font-weight="800" fill="#FFFFFF">C++</text>
+    </g>`,
+    'html/css': `<g>
+      <path d="M3 4 L18 4 L18 32 L5.5 28.5 Z" fill="#E34F26"/>
+      <path d="M18 4 L33 4 L30.5 28.5 L18 32 Z" fill="#663399"/>
+      <text x="11" y="21.5" text-anchor="middle" font-family="${FONT_MONO}" font-size="10.5" font-weight="800" fill="#FFFFFF">5</text>
+      <text x="25" y="21.5" text-anchor="middle" font-family="${FONT_MONO}" font-size="10.5" font-weight="800" fill="#FFFFFF">3</text>
+    </g>`,
     go: `<g>
       <rect x="3" y="8" width="30" height="20" rx="10" fill="#00ADD8"/>
       <text x="18" y="22" text-anchor="middle" font-family="${FONT_MONO}" font-size="13" font-weight="800" fill="#FFFFFF">GO</text>

@@ -3,104 +3,76 @@
   "theme": "crimson",
   "hero": {
     "flipWords": ["DANG", "PHAN"],
-    "role": "Full-Stack Developer and Builder",
+    "role": "Full-Stack Developer",
     "location": "Hanoi City"
   },
-  "about": {
-    "since": "since 2007",
-    "initMessage": "init: Full-Stack Developer, Hanoi City",
-    "commits": [
-      {
-        "hash": "eabf9fb",
-        "branch": "HEAD -> main",
-        "message": "working on readme-profile-cards: Animated SVG cards for GitHub",
-        "date": "Dec 2026"
-      },
-      {
-        "hash": "4178f8e",
-        "message": "worked on next-design-system: Modular UI primitives & tokens",
-        "date": "Nov 2026"
-      },
-      {
-        "hash": "cccb2fa",
-        "message": "worked on dangphan.dev: Personal portfolio & writing",
-        "date": "Sep 2026"
-      }
-    ]
-  },
   "stack": [
-    "TypeScript",
-    "React",
-    "Next.js",
-    "Node.js",
-    "CSS",
-    "HTML",
+    "Python",
+    "C++",
+    "HTML/CSS",
     "JavaScript"
+  ],
+  "pinnedProjects": [
+    "Data-Structure-and-Algorithms",
+    "MY-PORTFOLIO2026",
+    "Predicting-Credit-Card-Fraud",
+    "neetcode-submissions"
   ],
   "links": [
     {
-      "id": "github",
-      "label": "GitHub",
-      "url": "https://github.com/dang-gerous",
-      "icon": "github"
+      "id": "linkedin",
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/phan-khanh-dang-54a7703a5/",
+      "icon": "linkedin"
     },
     {
       "id": "website",
       "label": "Website",
-      "url": "https://www.dangcua.tech/",
+      "url": "https://dangcua.tech",
       "icon": "website"
     }
   ],
-  "footer": {
-    "command": "open https://dangcua.tech",
-    "subtitle": "Connecting to dangcua.tech — 200 OK",
-    "status": "dangcua.tech",
-    "url": "https://dangcua.tech"
-  },
   "fallbackStats": {
-    "commits": 1420,
-    "prs": 86,
-    "issues": 42,
-    "stars": 324,
-    "repos": 28,
+    "commits": 0,
+    "prs": 0,
+    "issues": 0,
+    "stars": 0,
+    "repos": 0,
     "languages": [
-      { "name": "TypeScript", "percent": 48 },
-      { "name": "CSS", "percent": 22 },
-      { "name": "JavaScript", "percent": 18 },
-      { "name": "HTML", "percent": 12 }
-    ],
-    "currentStreak": 14,
-    "longestStreak": 47,
-    "totalContributions": 1420
+      { "name": "C++", "percent": 40 },
+      { "name": "Python", "percent": 30 },
+      { "name": "JavaScript", "percent": 20 },
+      { "name": "HTML/CSS", "percent": 10 }
+    ]
   },
   "fallbackProjects": [
     {
-      "name": "readme-profile-cards",
-      "description": "Animated GitHub README SVG cards with split-flap flipping and terminal appending effects.",
-      "language": "JavaScript",
-      "stars": 148,
-      "url": "https://github.com/dangphan/readme-profile-cards"
+      "name": "Data-Structure-and-Algorithms",
+      "description": "Data structures and algorithms implementations in C++.",
+      "language": "C++",
+      "stars": 0,
+      "url": "https://github.com/dang-gerous/Data-Structure-and-Algorithms"
     },
     {
-      "name": "next-design-system",
-      "description": "Accessible component library and CSS token architecture for modern web apps.",
+      "name": "MY-PORTFOLIO2026",
+      "description": "Personal portfolio website built for 2026.",
       "language": "TypeScript",
-      "stars": 92,
-      "url": "https://github.com/dangphan/next-design-system"
+      "stars": 0,
+      "url": "https://github.com/dang-gerous/MY-PORTFOLIO2026"
     },
     {
-      "name": "terminal-themes",
-      "description": "Curated dark crimson and high-contrast themes for VS Code, Warp, and Neovim.",
-      "language": "CSS",
-      "stars": 54,
-      "url": "https://github.com/dangphan/terminal-themes"
+      "name": "Predicting-Credit-Card-Fraud",
+      "description": "Machine learning model for predicting credit card fraud.",
+      "language": "Jupyter Notebook",
+      "stars": 0,
+      "url": "https://github.com/dang-gerous/Predicting-Credit-Card-Fraud"
     },
     {
-      "name": "dangcua.tech",
-      "description": "Personal website, interactive experiments, and engineering notes.",
-      "language": "TypeScript",
-      "stars": 30,
-      "url": "dangcua.tech"
+      "name": "neetcode-submissions",
+      "description": "My NeetCode.io problem submissions.",
+      "language": "C++",
+      "stars": 0,
+      "url": "https://github.com/dang-gerous/neetcode-submissions"
     }
   ]
 }

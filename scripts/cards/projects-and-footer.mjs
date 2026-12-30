@@ -154,13 +154,22 @@ export function renderProjectCard(project, index, theme) {
 export function renderLinkButton(link, index, theme) {
   const width = 220;
   const height = 68;
-  const isGithub = (link.icon || link.id) === 'github';
+  const iconKind = link.icon || link.id;
+  const isGithub = iconKind === 'github';
+  const isLinkedin = iconKind === 'linkedin';
 
-  const iconSvg = isGithub
-    ? `<g transform="translate(52, 22) scale(0.95)">
+  const iconSvg = isLinkedin
+    ? `<g transform="translate(48, 22)">
+        <rect x="0" y="0" width="23" height="23" rx="4.5" fill="#0A66C2"/>
+        <circle cx="6.5" cy="6.8" r="1.5" fill="#FFFFFF"/>
+        <rect x="5.2" y="9.8" width="2.6" height="8.2" rx="0.6" fill="#FFFFFF"/>
+        <path d="M10.2 9.8 h2.5 v1.2 c0.5 -0.8 1.4 -1.4 2.7 -1.4 c2.1 0 3.1 1.3 3.1 3.5 v4.9 h-2.6 v-4.3 c0 -1.2 -0.5 -1.9 -1.5 -1.9 c-1.1 0 -1.6 0.8 -1.6 1.9 v4.3 h-2.6 z" fill="#FFFFFF"/>
+      </g>`
+    : isGithub
+      ? `<g transform="translate(52, 22) scale(0.95)">
         <path fill="${theme.text}" fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
       </g>`
-    : `<g transform="translate(52, 22) scale(0.95)" fill="none" stroke="${theme.accentBright}" stroke-width="1.8">
+      : `<g transform="translate(52, 22) scale(0.95)" fill="none" stroke="${theme.accentBright}" stroke-width="1.8">
         <circle cx="12" cy="12" r="9.5"/>
         <ellipse cx="12" cy="12" rx="4.2" ry="9.5"/>
         <line x1="2.5" y1="12" x2="21.5" y2="12"/>

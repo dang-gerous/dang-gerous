@@ -7,7 +7,6 @@ import { renderHeroCard } from './cards/hero.mjs';
 import { renderStackCard } from './cards/stack.mjs';
 import { renderStatsCard } from './cards/stats.mjs';
 import {
-  renderFooterCard,
   renderLinkButton,
   renderProjectCard,
   renderProjectsHeader,
@@ -34,8 +33,6 @@ function buildReadme(data) {
         `<a href="${l.url || '#'}"><img src="./assets/link-${l.id}.svg" alt="${l.label}" width="220" /></a>`
     )
     .join('&nbsp;&nbsp;&nbsp;&nbsp;\n  ');
-
-  const footerUrl = data.footer?.url || 'https://dangcua.tech';
 
   return `<div align="center">
 
@@ -75,8 +72,6 @@ function buildReadme(data) {
 <p align="center">
   ${linksRow}
 </p>
-
-<a href="${footerUrl}"><img src="./assets/footer.svg" alt="dangcua.tech" width="850" /></a>
 
 </div>
 `;
@@ -195,7 +190,6 @@ function buildPreviewHtml(data) {
         )
         .join('\n      ')}
     </div>
-    <img data-src="./assets/footer.svg" src="./assets/footer.svg" alt="Footer" />
   </main>
 
   <script>
@@ -228,7 +222,6 @@ async function main() {
     'stack.svg': renderStackCard(data, theme),
     'stats.svg': renderStatsCard(data, theme),
     'projects-header.svg': renderProjectsHeader(theme),
-    'footer.svg': renderFooterCard(data, theme),
   };
 
   (data.projects || []).slice(0, 4).forEach((proj, idx) => {

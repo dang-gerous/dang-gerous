@@ -85,10 +85,10 @@ export function renderStatsCard(data, theme) {
     cells.push(theme.wafflePalette[0]);
   }
 
-  const waffleStartX = 500;
+  const waffleStartX = 486;
   const waffleStartY = 66;
-  const wCell = 12;
-  const wGap = 3.2;
+  const wCell = 11.5;
+  const wGap = 3;
   const wStep = wCell + wGap;
 
   const waffleSvg = cells
@@ -107,11 +107,17 @@ export function renderStatsCard(data, theme) {
       const y = 78 + idx * 28;
       const color = theme.wafflePalette[idx % theme.wafflePalette.length];
       const delay = (0.55 + idx * 0.14).toFixed(2);
+      const shortName =
+        l.name === 'Jupyter Notebook'
+          ? 'Jupyter'
+          : l.name.length > 12
+            ? `${l.name.slice(0, 11)}…`
+            : l.name;
       return `
   <g class="legend-row" style="animation-delay:${delay}s">
-    <rect x="676" y="${y - 9}" width="10" height="10" rx="2.2" fill="${color}"/>
-    <text class="lang-name" x="694" y="${y}">${esc(l.name)}</text>
-    <text class="lang-pct" x="812" y="${y}" text-anchor="end">${esc(l.percent)}%</text>
+    <rect x="650" y="${y - 9}" width="10" height="10" rx="2.2" fill="${color}"/>
+    <text class="lang-name" x="668" y="${y}">${esc(shortName)}</text>
+    <text class="lang-pct" x="816" y="${y}" text-anchor="end">${esc(l.percent)}%</text>
   </g>`;
     })
     .join('');
