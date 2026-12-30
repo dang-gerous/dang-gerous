@@ -1,3 +1,4 @@
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -17,38 +18,39 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
 const assetsDir = path.join(rootDir, 'assets');
 
-function buildReadme(data) {
+function buildReadme(data, fileHashes = {}) {
   const projects = (data.projects || []).slice(0, 4);
   const links = data.links || [];
+  const src = (name) => `./assets/${name}${fileHashes[name] ? `?v=${fileHashes[name]}` : ''}`;
 
   const projectCell = (idx) => {
     const p = projects[idx];
     if (!p) return '';
-    return `<a href="${p.url || '#'}"><img src="./assets/project-${idx + 1}.svg" alt="${p.name}" width="415" /></a>`;
+    return `<a href="${p.url || '#'}"><img src="${src(`project-${idx + 1}.svg`)}" alt="${p.name}" width="415" /></a>`;
   };
 
   const linksRow = links
     .map(
       (l) =>
-        `<a href="${l.url || '#'}"><img src="./assets/link-${l.id}.svg" alt="${l.label}" width="220" /></a>`
+        `<a href="${l.url || '#'}"><img src="${src(`link-${l.id}.svg`)}" alt="${l.label}" width="220" /></a>`
     )
     .join('&nbsp;&nbsp;&nbsp;&nbsp;\n  ');
 
   return `<div align="center">
 
-<img src="./assets/hero.svg" alt="Hero Profile Card" width="850" />
+<img src="${src('hero.svg')}" alt="Hero Profile Card" width="850" />
 
 <br />
 
-<img src="./assets/stack.svg" alt="Tech Stack" width="850" />
+<img src="${src('stack.svg')}" alt="Tech Stack" width="850" />
 
 <br />
 
-<img src="./assets/stats.svg" alt="GitHub Stats & Languages" width="850" />
+<img src="${src('stats.svg')}" alt="GitHub Stats & Languages" width="850" />
 
 <br />
 
-<img src="./assets/projects-header.svg" alt="Projects Header" width="850" />
+<img src="${src('projects-header.svg')}" alt="Projects Header" width="850" />
 
 <table>
   <tr>
@@ -232,11 +234,13 @@ async function main() {
     files[`link-${link.id}.svg`] = renderLinkButton(link, idx, theme);
   });
 
+  const fileHashes = {};
   for (const [name, svg] of Object.entries(files)) {
     fs.writeFileSync(path.join(assetsDir, name), svg, 'utf8');
+    fileHashes[name] = crypto.createHash('sha1').update(svg).digest('hex').slice(0, 8);
   }
 
-  fs.writeFileSync(path.join(rootDir, 'README.md'), buildReadme(data), 'utf8');
+  fs.writeFileSync(path.join(rootDir, 'README.md'), buildReadme(data, fileHashes), 'utf8');
   fs.writeFileSync(path.join(rootDir, 'preview.html'), buildPreviewHtml(data), 'utf8');
 
   console.log(`[done] Generated ${Object.keys(files).length} animated SVG cards + README.md + preview.html`);
