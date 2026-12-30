@@ -4,19 +4,11 @@
 
 <br />
 
-<img src="./assets/about.svg" alt="About Git Log Graph" width="850" />
-
-<br />
-
 <img src="./assets/stack.svg" alt="Tech Stack" width="850" />
 
 <br />
 
 <img src="./assets/stats.svg" alt="GitHub Stats & Languages" width="850" />
-
-<br />
-
-<img src="./assets/activity.svg" alt="Contribution Activity & Streaks" width="850" />
 
 <br />
 
@@ -43,9 +35,9 @@
 
 <p align="center">
   <a href="https://github.com/dang-gerous"><img src="./assets/link-github.svg" alt="GitHub" width="220" /></a>&nbsp;&nbsp;&nbsp;&nbsp;
-  <a href="https://dangphan.dev"><img src="./assets/link-website.svg" alt="Website" width="220" /></a>
+  <a href="https://dangcua.tech"><img src="./assets/link-website.svg" alt="Website" width="220" /></a>
 </p>
 
-<img src="./assets/footer.svg" alt="Git Push Footer" width="850" />
+<a href="https://dangcua.tech"><img src="./assets/footer.svg" alt="dangcua.tech" width="850" /></a>
 
 </div>

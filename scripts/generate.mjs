@@ -4,10 +4,8 @@ import { fileURLToPath } from 'node:url';
 
 import { getTheme } from './cards/theme.mjs';
 import { renderHeroCard } from './cards/hero.mjs';
-import { renderAboutCard } from './cards/about.mjs';
 import { renderStackCard } from './cards/stack.mjs';
 import { renderStatsCard } from './cards/stats.mjs';
-import { renderActivityCard } from './cards/activity.mjs';
 import {
   renderFooterCard,
   renderLinkButton,
@@ -37,13 +35,11 @@ function buildReadme(data) {
     )
     .join('&nbsp;&nbsp;&nbsp;&nbsp;\n  ');
 
+  const footerUrl = data.footer?.url || 'https://dangcua.tech';
+
   return `<div align="center">
 
 <img src="./assets/hero.svg" alt="Hero Profile Card" width="850" />
-
-<br />
-
-<img src="./assets/about.svg" alt="About Git Log Graph" width="850" />
 
 <br />
 
@@ -52,10 +48,6 @@ function buildReadme(data) {
 <br />
 
 <img src="./assets/stats.svg" alt="GitHub Stats & Languages" width="850" />
-
-<br />
-
-<img src="./assets/activity.svg" alt="Contribution Activity & Streaks" width="850" />
 
 <br />
 
@@ -84,7 +76,7 @@ function buildReadme(data) {
   ${linksRow}
 </p>
 
-<img src="./assets/footer.svg" alt="Git Push Footer" width="850" />
+<a href="${footerUrl}"><img src="./assets/footer.svg" alt="dangcua.tech" width="850" /></a>
 
 </div>
 `;
@@ -184,10 +176,8 @@ function buildPreviewHtml(data) {
 
   <main class="stack" id="cards">
     <img data-src="./assets/hero.svg" src="./assets/hero.svg" alt="Hero" />
-    <img data-src="./assets/about.svg" src="./assets/about.svg" alt="About" />
     <img data-src="./assets/stack.svg" src="./assets/stack.svg" alt="Stack" />
     <img data-src="./assets/stats.svg" src="./assets/stats.svg" alt="Stats" />
-    <img data-src="./assets/activity.svg" src="./assets/activity.svg" alt="Activity" />
     <img data-src="./assets/projects-header.svg" src="./assets/projects-header.svg" alt="Projects Header" />
     <div class="projects-grid">
       ${projects
@@ -235,10 +225,8 @@ async function main() {
 
   const files = {
     'hero.svg': renderHeroCard(data, theme),
-    'about.svg': renderAboutCard(data, theme),
     'stack.svg': renderStackCard(data, theme),
     'stats.svg': renderStatsCard(data, theme),
-    'activity.svg': renderActivityCard(data, theme),
     'projects-header.svg': renderProjectsHeader(theme),
     'footer.svg': renderFooterCard(data, theme),
   };

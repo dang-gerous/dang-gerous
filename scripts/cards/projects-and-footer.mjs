@@ -206,12 +206,12 @@ export function renderLinkButton(link, index, theme) {
 export function renderFooterCard(data, theme) {
   const width = 850;
   const height = 128;
-  const command = data.footer?.command || 'git push origin main';
-  const status = data.footer?.status || 'Everything up-to-date';
-  const objCount = data.stats?.repos ?? 0;
+  const command = data.footer?.command || 'open https://dangcua.tech';
+  const subtitle = data.footer?.subtitle || 'Connecting to dangcua.tech — 200 OK';
+  const status = data.footer?.status || 'dangcua.tech';
 
-  // 38 segmented progress blocks appending one by one
-  const totalBlocks = 38;
+  // 42 segmented progress blocks appending one by one
+  const totalBlocks = 42;
   const blockW = 10.5;
   const blockGap = 3.2;
   const startX = 32;
@@ -220,16 +220,16 @@ export function renderFooterCard(data, theme) {
   for (let i = 0; i < totalBlocks; i++) {
     const x = (startX + i * (blockW + blockGap)).toFixed(1);
     const fill = i >= totalBlocks - 8 ? theme.accentBright : theme.accent;
-    const delay = (0.75 + i * 0.038).toFixed(3);
+    const delay = (0.75 + i * 0.035).toFixed(3);
     blocks.push(
       `<rect class="prog-block" x="${x}" y="84" width="${blockW}" height="${blockW}" rx="2" fill="${fill}" style="animation-delay:${delay}s"/>`
     );
   }
 
-  const statusX = (startX + totalBlocks * (blockW + blockGap) + 14).toFixed(1);
-  const statusDelay = (0.75 + totalBlocks * 0.038 + 0.1).toFixed(2);
+  const statusX = (startX + totalBlocks * (blockW + blockGap) + 16).toFixed(1);
+  const statusDelay = (0.75 + totalBlocks * 0.035 + 0.1).toFixed(2);
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="Terminal git push footer">
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="Website footer ${esc(status)}">
   <style><![CDATA[
     .prompt {
       font-family: ${FONT_MONO};
@@ -243,7 +243,7 @@ export function renderFooterCard(data, theme) {
       font-weight: 700;
       fill: ${theme.text};
       clip-path: inset(0 100% 0 0);
-      animation: typeCmd 0.7s steps(24, end) 0.1s forwards;
+      animation: typeCmd 0.7s steps(28, end) 0.1s forwards;
     }
     .writing {
       font-family: ${FONT_MONO};
@@ -260,8 +260,8 @@ export function renderFooterCard(data, theme) {
     }
     .status {
       font-family: ${FONT_MONO};
-      font-size: 13px;
-      font-weight: 600;
+      font-size: 14px;
+      font-weight: 700;
       fill: ${theme.accentBright};
       opacity: 0;
       animation: fadeIn 0.4s ease-out ${statusDelay}s forwards;
@@ -284,7 +284,7 @@ export function renderFooterCard(data, theme) {
 
   <text class="prompt" x="32" y="42">$</text>
   <text class="cmd" x="52" y="42">${esc(command)}</text>
-  <text class="writing" x="32" y="68">Writing objects: 100% (${esc(objCount)}/${esc(objCount)}), done.</text>
+  <text class="writing" x="32" y="68">${esc(subtitle)}</text>
 
   <g id="progress">
     ${blocks.join('\n    ')}

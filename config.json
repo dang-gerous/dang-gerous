@@ -52,8 +52,10 @@
     }
   ],
   "footer": {
-    "command": "git push origin main",
-    "status": "Everything up-to-date"
+    "command": "open https://dangcua.tech",
+    "subtitle": "Connecting to dangcua.tech — 200 OK",
+    "status": "dangcua.tech",
+    "url": "https://dangcua.tech"
   },
   "fallbackStats": {
     "commits": 1420,

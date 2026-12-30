@@ -56,7 +56,8 @@
   <text class="desc" x="26" y="70" style="animation-delay:0.35s">Hello world</text>
 
   <g class="meta">
-    
-    <text class="meta-txt" x="26" y="125">★ 0</text>
+    <circle cx="31" cy="121" r="4.5" fill="#E51919"/>
+    <text class="meta-txt" x="43" y="125">JavaScript</text>
+    <text class="meta-txt" x="136" y="125">★ 0</text>
   </g>
 </svg>
