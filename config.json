@@ -3,12 +3,12 @@
   "theme": "crimson",
   "hero": {
     "flipWords": ["DANG", "PHAN"],
-    "role": "Full-Stack Developer",
-    "location": "Ho Chi Minh City"
+    "role": "Full-Stack Developer and Builder",
+    "location": "Hanoi City"
   },
   "about": {
-    "since": "since 2021",
-    "initMessage": "init: Full-Stack Developer, Ho Chi Minh City",
+    "since": "since 2007",
+    "initMessage": "init: Full-Stack Developer, Hanoi City",
     "commits": [
       {
         "hash": "eabf9fb",
@@ -47,7 +47,7 @@
     {
       "id": "website",
       "label": "Website",
-      "url": "https://dangphan.dev",
+      "url": "https://www.dangcua.tech/",
       "icon": "website"
     }
   ],
