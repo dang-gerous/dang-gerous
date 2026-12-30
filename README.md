@@ -1,4 +1,4 @@
-# Hi 👋, I'm Dang Phan
+# Hi 👋, I'm Dang Phan.
 
 <p align="left"> <img src="https://komarev.com/ghpvc/?username=dang-gerous&label=Profile views&color=0e75b6&style=flat" alt="dang-gerous" /> </p>
 
