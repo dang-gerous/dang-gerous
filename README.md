@@ -22,4 +22,3 @@
   <img src="https://www.gitskins.com/api/section/metro-log?username=dang-gerous&mode=dark&v=2026-11-11" width="100%" alt="The last 26 weeks of contributions, the streak and the year" />
 </picture>
 
-<a href="https://github.com/dang-gerous">GitHub</a>
